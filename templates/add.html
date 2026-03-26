@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adicionar Processo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Adicionar Processo</h1>
+    <form method="POST">
+        Nome: <input type="text" name="nome" required><br>
+        Número do Processo: <input type="text" name="numero_processo" required><br>
+        Data Inicial: <input type="date" name="data_inicial" required><br>
+        Prazo Final: <input type="date" name="prazo_final" required><br>
+        <input type="submit" value="Adicionar">
+    </form>
+    <a href="{{ url_for('index') }}">Voltar</a>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Processos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Lista de Processos</h1>
+    <a href="{{ url_for('add') }}">Adicionar Novo</a>
+    <table border="1">
+        <tr>
+            <th>Nome</th>
+            <th>Número do Processo</th>
+            <th>Data Inicial</th>
+            <th>Prazo Final</th>
+            <th>Ações</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item['nome'] }}</td>
+            <td>{{ item['numero_processo'] }}</td>
+            <td>{{ item['data_inicial'] }}</td>
+            <td>{{ item['prazo_final'] }}</td>
+            <td>
+                <a href="{{ url_for('edit', id=item['id']) }}">Editar</a> |
+                <a href="{{ url_for('delete', id=item['id']) }}">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
